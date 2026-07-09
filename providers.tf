@@ -5,7 +5,7 @@ terraform {
       version = "3.4"
     }
     vsphere = {
-      source  = "hashicorp/vsphere"
+      source  = "vmware/vsphere"
       version = "~> 2"
     }
     ad = {

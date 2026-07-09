@@ -16,8 +16,11 @@ resource "nsxt_policy_ip_address_allocation" "this" {
 
 module "rds" {
   for_each = toset(var.hostnames)
-  source   = "app.terraform.io/tfo-apj-demos/virtual-machine/vsphere"
-  version = "~> 1.4"
+  # Vendored pets-safe copy of virtual-machine/vsphere 1.6.0: identical module
+  # but with modules/tags bound to vmware/vsphere (env-var-free tags) while the
+  # VM keeps clone/guest_id/scsi_type/firmware in ignore_changes so a rolled
+  # HCP Packer template never triggers a destroy/replace of this pet VM.
+  source = "./modules/vm-pet"
 
   num_cpus = 4
   memory   = 8192
